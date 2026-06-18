@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const ARKETA = 'https://app.arketa.co/reformandrisepilates';
+
+// All four tiers + their exact features pulled verbatim from
+// reformandrisepilates.com/pricing — including the Most Popular flag on Club Plus.
+const tiers = [
+  {
+    name: 'Club Plus',
+    price: '£199',
+    unit: '/ month',
+    badge: 'Most Popular',
+    bullets: ['Unlimited On Demand', '9 instructor-led classes / month', 'Bring 1 friend monthly'],
+    url: 'https://app.arketa.co/reformandrisepilates/pricing/checkout/dr3bOiiwVO6NH8XQG8zd',
+    highlight: true,
+  },
+  {
+    name: 'Club',
+    price: '£169',
+    unit: '/ month',
+    bullets: ['Unlimited On Demand', '5 instructor-led classes / month'],
+    url: 'https://app.arketa.co/reformandrisepilates/pricing/checkout/nHsMjzuRWJyqqv71lh8u',
+  },
+  {
+    name: 'Unlimited On Demand',
+    price: '£139',
+    unit: '/ month',
+    bullets: ['Unlimited on-demand access', 'Train anytime, on your schedule'],
+    url: 'https://app.arketa.co/reformandrisepilates/pricing/checkout/MnYZxxfq4RP8w3rjPTUJ',
+  },
+];
+---
+
+<BaseLayout title="Memberships — Reform & Rise Pilates" description="Three hybrid memberships from £139/month. Unlimited on-demand reformer plus instructor-led classes.">
+  <section class="page-hero">
+    <div class="page-hero-label">— Memberships</div>
+    <h1 class="page-hero-title">Train how <em>often</em> you want.</h1>
+    <p class="page-hero-sub">Three hybrid memberships. Each pairs unlimited on-demand reformer access with a number of instructor-led classes per month — pick the cadence that fits your week.</p>
+  </section>
+
+  <section class="section">
+    <div class="grid-3">
+      {tiers.map(t => (
+        <a href={t.url} target="_blank" rel="noopener" class:list={['card', 'tier-card', { highlight: t.highlight }]}>
+          {t.badge && <div class="badge">{t.badge}</div>}
+          <div class="tier-name">{t.name}</div>
+          <div class="tier-price">{t.price}<span class="tier-unit">{t.unit}</span></div>
+          <ul class="tier-bullets">
+            {t.bullets.map(b => <li>{b}</li>)}
+          </ul>
+          <div class="tier-cta">Subscribe<span class="arrow">→</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section policy">
+    <h3>How memberships work</h3>
+    <p>All memberships are managed through Arketa — our booking platform. Each tier includes unlimited on-demand access during studio hours. Instructor-led credits are monthly and don't roll over.</p>
+    <p class="small">Looking for a one-off commitment? Check out the <a href="/founder-membership">Founder Membership</a> — 20 spots only, £1,900 for 12 months + a complimentary 13th month, with priority booking.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 50vh;
+    padding: 10rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .page-hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 1.5rem;
+  }
+  .page-hero-title em { font-style: italic; color: var(--accent); }
+  .page-hero-sub {
+    font-size: 1.1rem;
+    color: var(--fg-dim);
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  .section { padding: 2rem 3rem 4rem; max-width: 1400px; margin: 0 auto; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid rgba(45, 107, 107, 0.15);
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    padding: 2.5rem;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 107, 107, 0.4);
+    box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.1);
+  }
+  .tier-card.highlight {
+    border-color: rgba(45, 107, 107, 0.5);
+    background: #e9f3f1;
+  }
+  .badge {
+    position: absolute;
+    top: -10px;
+    right: 1.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 100px;
+  }
+  .tier-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 0.75rem;
+  }
+  .tier-price {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 3rem;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+  }
+  .tier-unit {
+    font-size: 1rem;
+    color: var(--fg-dim);
+    font-style: normal;
+    margin-left: 0.4rem;
+  }
+  .tier-bullets {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .tier-bullets li {
+    color: var(--fg-dim);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .tier-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 8px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .tier-cta {
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .arrow { transition: transform 0.3s; }
+  .card:hover .arrow { transform: translateX(4px); }
+
+  .policy { text-align: center; max-width: 720px; }
+  .policy h3 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .policy p { color: var(--fg-dim); line-height: 1.7; margin-bottom: 1rem; }
+  .policy .small { font-size: 0.85rem; opacity: 0.85; }
+  .policy a { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .page-hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>

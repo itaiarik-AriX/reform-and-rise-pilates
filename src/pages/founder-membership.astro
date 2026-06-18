@@ -1,0 +1,284 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// All values verbatim from reformandrisepilates.com/founder-membership
+const includes = [
+  'Unlimited On-Demand Reformer access during studio hours',
+  '3 Instructor-Led Reformer classes per week',
+  'Priority booking access',
+  'Exclusive founder-only invitations and studio updates',
+  'Curated welcome gift',
+  'Complimentary 13th month as commitment bonus',
+];
+---
+
+<BaseLayout title="Founder Membership — Reform & Rise Pilates" description="20 founding memberships only. 12-month hybrid + complimentary 13th month. £1,900 in the first 14 days, £1,999 after.">
+  <section class="page-hero">
+    <div class="page-hero-label">— Founder Membership</div>
+    <h1 class="page-hero-title">Only <em>20 spots.</em></h1>
+    <p class="page-hero-sub">A one-time, 12-month hybrid membership for our first 20 supporters. £1,900 if you act in the first 14 days, then £1,999. Pay once, train all year, get the 13th month free.</p>
+  </section>
+
+  <!-- HERO PRICE PANEL -->
+  <section class="section">
+    <div class="card founder-card">
+      <div class="founder-left">
+        <div class="badge">20 founding members only</div>
+        <h2 class="founder-name">Founder Access</h2>
+        <p class="founder-tag">A 12-month hybrid membership at a fixed founding rate. Plus a complimentary 13th month, priority booking, and a curated welcome gift.</p>
+        <ul class="founder-bullets">
+          {includes.map(b => <li>{b}</li>)}
+        </ul>
+        <div class="founder-ctas">
+          <a href="tel:02089800220" class="magnetic-btn">Call to claim · 020 8980 0220</a>
+          <a href="mailto:hello@reformandrispilates.com?subject=Founder%20Membership%20enquiry" class="ghost-btn">Email to secure your spot</a>
+        </div>
+      </div>
+      <div class="founder-right">
+        <div class="founder-price">£1,900</div>
+        <div class="founder-price-meta">in the first 14 days</div>
+        <div class="founder-divider"></div>
+        <div class="founder-after">£1,999 after</div>
+        <div class="founder-fine">12-month commitment · non-refundable · non-transferable</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section">
+    <div class="why-grid">
+      <div class="why-block">
+        <div class="why-num">01</div>
+        <h3 class="why-h">Pay once, train all year</h3>
+        <p class="why-p">No monthly billing, no renewals to think about. Lock in for 12 months at a founding rate.</p>
+      </div>
+      <div class="why-block">
+        <div class="why-num">02</div>
+        <h3 class="why-h">13th month free</h3>
+        <p class="why-p">A commitment bonus — your founder membership rolls over for one complimentary month at the end of year one.</p>
+      </div>
+      <div class="why-block">
+        <div class="why-num">03</div>
+        <h3 class="why-h">Priority booking</h3>
+        <p class="why-p">Founders book ahead of everyone else. First pick on instructor-led classes, every week.</p>
+      </div>
+      <div class="why-block">
+        <div class="why-num">04</div>
+        <h3 class="why-h">Loyalty rate after</h3>
+        <p class="why-p">After 12 months, renewal is available at a loyalty rate (or standard pricing if you prefer).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICY -->
+  <section class="section policy">
+    <h3>Small print</h3>
+    <p>12-month commitment. Membership is <strong>non-refundable and non-transferable.</strong> Activates from the start date you choose.</p>
+    <p class="small">Only 20 founding memberships will be issued in total. To secure yours, call <a href="tel:02089800220">020 8980 0220</a> or email <a href="mailto:hello@reformandrispilates.com">hello@reformandrispilates.com</a>.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 50vh;
+    padding: 10rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .page-hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 1.5rem;
+  }
+  .page-hero-title em { font-style: italic; color: var(--accent); }
+  .page-hero-sub {
+    font-size: 1.1rem;
+    color: var(--fg-dim);
+    max-width: 620px;
+    line-height: 1.7;
+  }
+
+  .section { padding: 2.5rem 3rem; max-width: 1400px; margin: 0 auto; }
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid rgba(45, 107, 107, 0.15);
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .founder-card {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    padding: 3rem 3rem;
+    border-color: rgba(45, 107, 107, 0.5);
+    background: #e9f3f1;
+    position: relative;
+    overflow: hidden;
+  }
+  .founder-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .founder-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.25rem, 4.5vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .founder-tag { color: var(--fg-dim); line-height: 1.7; margin-bottom: 1.5rem; }
+  .founder-bullets {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .founder-bullets li {
+    color: var(--fg);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+  .founder-bullets li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .founder-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .magnetic-btn, .ghost-btn {
+    display: inline-block;
+    padding: 1rem 1.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .magnetic-btn { background: var(--accent); color: var(--bg); }
+  .magnetic-btn:hover { background: var(--accent-warm); transform: translateY(-2px); }
+  .ghost-btn { border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+  .ghost-btn:hover { background: var(--accent); color: var(--bg); }
+
+  .founder-right { text-align: right; }
+  .founder-price {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(3.5rem, 7vw, 5rem);
+    color: var(--accent);
+    letter-spacing: -2.5px;
+    line-height: 1;
+  }
+  .founder-price-meta {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 0.4rem;
+  }
+  .founder-divider {
+    height: 1px;
+    background: rgba(45, 107, 107, 0.3);
+    margin: 1.5rem 0;
+  }
+  .founder-after {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--fg-dim);
+  }
+  .founder-fine {
+    font-size: 0.75rem;
+    color: var(--fg-dim);
+    margin-top: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .why-block {
+    padding: 2rem 0;
+    border-top: 1px solid rgba(45, 107, 107, 0.2);
+  }
+  .why-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .why-h {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .why-p { color: var(--fg-dim); line-height: 1.6; font-size: 0.9rem; }
+
+  .policy { text-align: center; max-width: 720px; }
+  .policy h3 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .policy p { color: var(--fg-dim); line-height: 1.7; margin-bottom: 1rem; }
+  .policy p strong { color: var(--fg); }
+  .policy .small { font-size: 0.85rem; opacity: 0.85; }
+  .policy a { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .page-hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .founder-card { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
+    .founder-right { text-align: left; }
+    .why-grid { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
